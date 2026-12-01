@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { DEPARTAMENTOS, LOCALIDADES_POR_DEPARTAMENTO, departamentoDeLocalidad } from "@/lib/localidades-entre-rios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -62,6 +63,8 @@ export function PacienteForm({ valoresIniciales, enviando, onSubmit, textoBoton 
     defaultValues: valoresIniciales ?? PACIENTE_FORM_DEFAULTS,
   });
 
+  const [departamento, setDepartamento] = useState(() => departamentoDeLocalidad(valoresIniciales?.localidad ?? ""));
+  const localidadesDepto = departamento ? (LOCALIDADES_POR_DEPARTAMENTO[departamento] ?? []) : [];
   const fechaNacimiento = form.watch("fecha_nacimiento");
   const edad = useMemo(() => calcularEdad(fechaNacimiento || null), [fechaNacimiento]);
 
@@ -143,24 +146,51 @@ export function PacienteForm({ valoresIniciales, enviando, onSubmit, textoBoton 
               </FormItem>
             )}
           />
+          <FormItem>
+            <FormLabel>Departamento</FormLabel>
+            <Select
+              value={departamento}
+              onValueChange={(v) => {
+                setDepartamento(v);
+                if (!(LOCALIDADES_POR_DEPARTAMENTO[v] ?? []).includes(form.getValues("localidad").toUpperCase())) form.setValue("localidad", "");
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Seleccionar departamento" />
+              </SelectTrigger>
+              <SelectContent>
+                {DEPARTAMENTOS.map((d) => (
+                  <SelectItem key={d} value={d}>{d}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </FormItem>
           <FormField
             control={form.control}
             name="localidad"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Localidad</FormLabel>
-                <FormControl>
-                  <Input {...field} list="localidades-paciente" autoComplete="off" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+            render={({ field }) => {
+              const actual = field.value.toUpperCase();
+              const opciones = actual && !localidadesDepto.includes(actual) ? [actual, ...localidadesDepto] : localidadesDepto;
+              return (
+                <FormItem>
+                  <FormLabel>Localidad</FormLabel>
+                  <Select value={actual} onValueChange={field.onChange} disabled={!departamento && !actual}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={departamento ? "Seleccionar localidad" : "Elija primero el departamento"} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {opciones.map((loc) => (
+                        <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              );
+            }}
           />
-          <datalist id="localidades-paciente">
-            {(maestros?.localidades ?? []).map((loc) => (
-              <option key={loc} value={loc} />
-            ))}
-          </datalist>
           <FormField
             control={form.control}
             name="telefono"
