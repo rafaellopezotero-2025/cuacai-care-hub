@@ -9,6 +9,7 @@ import { maestrosQueryOptions } from "@/lib/maestros.functions";
 import { calcularEdad } from "@/types/dominio";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -146,8 +147,8 @@ export function PacienteForm({ valoresIniciales, enviando, onSubmit, textoBoton 
               </FormItem>
             )}
           />
-          <FormItem>
-            <FormLabel>Departamento</FormLabel>
+          <div className="space-y-2">
+            <Label>Departamento</Label>
             <Select
               value={departamento}
               onValueChange={(v) => {
@@ -164,7 +165,7 @@ export function PacienteForm({ valoresIniciales, enviando, onSubmit, textoBoton 
                 ))}
               </SelectContent>
             </Select>
-          </FormItem>
+          </div>
           <FormField
             control={form.control}
             name="localidad"
