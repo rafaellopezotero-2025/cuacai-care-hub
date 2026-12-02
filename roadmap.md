@@ -18,3 +18,8 @@
 - [x] Reemplazar el pie institucional por el aviso de responsabilidad
 - [x] Simplificar el texto inferior del acceso
 
+## Documentación solicitada 2026-12-02
+
+- [x] Elaborar informe Markdown de módulos, actualizaciones y aplicación final, sin incidencias
+- [x] Elaborar manual de usuario Markdown de la aplicación actual
+
