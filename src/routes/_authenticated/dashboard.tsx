@@ -120,15 +120,15 @@ function DashboardPage() {
     return maestrosQuery.data?.estadosTx.find((e) => e.codigo === codigo)?.id;
   }
 
-  function verPacientesSearch(extra?: Record<string, unknown>) {
+  function verPacientesSearch(extra?: Record<string, unknown>, incluirRango = true) {
     return {
       estado: filtros.estado,
       tipo: filtros.tipo,
       cobertura: filtros.cobertura,
       centro: filtros.centro,
       localidad: filtros.localidad,
-      desde: filtros.desde,
-      hasta: filtros.hasta,
+      desde: incluirRango ? filtros.desde : undefined,
+      hasta: incluirRango ? filtros.hasta : undefined,
       ...extra,
     };
   }
@@ -186,7 +186,7 @@ function DashboardPage() {
       titulo: "Total de pacientes",
       valor: datos?.kpis.total_pacientes ?? 0,
       icono: <Users className="size-4" />,
-      onClick: () => navigate({ to: "/pacientes", search: verPacientesSearch() as never }),
+      onClick: () => navigate({ to: "/pacientes", search: verPacientesSearch(undefined, false) as never }),
     },
     {
       titulo: "Lista de espera",
@@ -239,7 +239,7 @@ function DashboardPage() {
     <RequierePermiso permiso={PERMISOS.dashboardVer}>
       <PageHeader
         titulo="Resumen de pacientes y trasplantes"
-        descripcion="Indicadores agregados del programa. No se muestran datos identificatorios de pacientes."
+        descripcion="Indicadores agregados del programa. El período filtra los procesos; los pacientes incluyen el padrón activo."
       />
 
       <DashboardFiltros
@@ -282,7 +282,7 @@ function DashboardPage() {
           <PanelGrafico
             titulo="Pacientes por estado"
             descripcion="Distribución del estado actual del proceso de trasplante."
-            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
+            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch(undefined, false) }}
           >
             {cargando ? (
               <Skeleton className="mx-auto aspect-square max-h-[260px]" />
@@ -320,7 +320,7 @@ function DashboardPage() {
           <PanelGrafico
             titulo="Pacientes por cobertura"
             descripcion="Distribución por tipo de cobertura de salud."
-            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
+            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch(undefined, false) }}
           >
             {cargando ? (
               <Skeleton className="mx-auto aspect-square max-h-[260px]" />
@@ -346,7 +346,7 @@ function DashboardPage() {
             ) : porVia.length ? (
               <GraficoBarras
                 data={porVia}
-                onBarClick={(item) => navigate({ to: "/pacientes", search: verPacientesSearch({ via: item.id }) })}
+                onBarClick={(item) => navigate({ to: "/pacientes", search: verPacientesSearch({ via: item.id }, false) })}
                 ariaLabel="Pacientes por vía administrativa"
               />
             ) : (
@@ -376,7 +376,7 @@ function DashboardPage() {
           <PanelGrafico
             titulo="Pacientes por localidad"
             descripcion="Top 10 localidades con más pacientes registrados."
-            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
+            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch(undefined, false) }}
           >
             {cargando ? (
               <Skeleton className="h-[280px]" />

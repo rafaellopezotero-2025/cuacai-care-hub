@@ -30,6 +30,7 @@ export type Database = {
           user_id: string | null
           usuario: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           detalle?: Json | null
@@ -75,6 +76,7 @@ export type Database = {
           telefono: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -114,6 +116,7 @@ export type Database = {
           telefono: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -148,6 +151,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -172,6 +176,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -199,6 +204,7 @@ export type Database = {
           requiere_fecha_tx: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           codigo: string
@@ -229,6 +235,7 @@ export type Database = {
           ip_address: string | null
           usuario: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exitoso: boolean
@@ -257,6 +264,7 @@ export type Database = {
           telefono: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           apellidos: string
@@ -293,6 +301,7 @@ export type Database = {
           tamano: number | null
           tipo_mime: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -336,6 +345,7 @@ export type Database = {
           texto: string
           usuario: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -387,6 +397,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           apellidos: string
@@ -443,6 +454,7 @@ export type Database = {
           grupo: string
           permiso: string
         }
+        ComputedFields: never
         Insert: {
           descripcion: string
           grupo: string
@@ -466,6 +478,7 @@ export type Database = {
           updated_at: string
           usuario: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           apellido: string
@@ -493,6 +506,7 @@ export type Database = {
           permiso: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           permiso: string
           role: Database["public"]["Enums"]["app_role"]
@@ -511,6 +525,7 @@ export type Database = {
           tipo_tx: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -547,6 +562,7 @@ export type Database = {
           updated_by: string | null
           via_admin_id: string | null
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           centro_tx_id?: string | null
@@ -658,6 +674,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -688,6 +705,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activo?: boolean
           created_at?: string
@@ -722,6 +740,7 @@ export type Database = {
           trasplante_id: string | null
           via_admin_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "trasplantes_centro_tx_id_fkey"
@@ -834,8 +853,11 @@ export type Database = {
         Args: { p_pacientes: Json; p_trasplantes: Json }
         Returns: Json
       }
-      localidades_pacientes: { Args: never; Returns: string[] }
-      mis_permisos: { Args: never; Returns: string[] }
+      localidades_pacientes: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      mis_permisos: { Args: Record<PropertyKey, never>; Returns: string[] }
       registrar_evento_auditoria: {
         Args: {
           p_action: string
