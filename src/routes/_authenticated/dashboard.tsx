@@ -339,7 +339,7 @@ function DashboardPage() {
           <PanelGrafico
             titulo="Pacientes por vía administrativa"
             descripcion="Distribución informativa; no filtra el dashboard."
-            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
+            verPacientesTo={{ to: "/pacientes", search: verPacientesSearch(undefined, false) }}
           >
             {cargando ? (
               <Skeleton className="h-[220px]" />
