@@ -84,6 +84,7 @@ const dashboardResumenSchema = z.object({
   kpis: z.object({
     total_pacientes: z.number(),
     total_trasplantes: z.number(),
+    trasplantes_sin_fecha: z.number(),
     por_estado: z.record(z.string(), z.number()),
   }),
   por_estado: z.array(itemEstadoSchema),
@@ -119,7 +120,7 @@ export const obtenerDashboard = createServerFn({ method: "GET" })
     if (!parsed.success) {
       console.error("dashboard_resumen: respuesta inválida", parsed.error.issues);
       return {
-        kpis: { total_pacientes: 0, total_trasplantes: 0, por_estado: {} },
+        kpis: { total_pacientes: 0, total_trasplantes: 0, trasplantes_sin_fecha: 0, por_estado: {} },
         por_estado: [],
         por_tipo: [],
         por_cobertura: [],

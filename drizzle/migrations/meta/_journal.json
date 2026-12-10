@@ -57,6 +57,20 @@
       "when": 1796930526271,
       "tag": "0007_dashboard_pacientes_independiente_del_periodo",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796930854374,
+      "tag": "0008_dashboard_historico_tipo_centro_evolucion",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796930883563,
+      "tag": "0009_dashboard_periodo_elegido_datos_incompletos",
+      "breakpoints": true
     }
   ]
 }

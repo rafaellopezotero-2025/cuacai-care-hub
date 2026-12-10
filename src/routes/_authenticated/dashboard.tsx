@@ -19,7 +19,8 @@ import { DashboardFiltros } from "@/components/dashboard/DashboardFiltros";
 import { PanelGrafico } from "@/components/dashboard/PanelGrafico";
 import { GraficoDonut, type ItemDonut } from "@/components/dashboard/GraficoDonut";
 import { GraficoBarras, type ItemBarra } from "@/components/dashboard/GraficoBarras";
-import { GraficoEvolucion, type PuntoEvolucion } from "@/components/dashboard/GraficoEvolucion";
+import { GraficoEvolucion } from "@/components/dashboard/GraficoEvolucion";
+import { completarMeses } from "@/lib/dashboard-evolucion";
 
 const filtrosSearchSchema = z.object({
   desde: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
@@ -68,35 +69,6 @@ const COLORES_CICLICOS = [
   "var(--chart-6)",
   "var(--chart-7)",
 ];
-
-const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-
-function etiquetaMes(mes: string): string {
-  const [anio = "", m = ""] = mes.split("-");
-  const idx = Number(m) - 1;
-  return `${MESES_CORTOS[idx] ?? m} ${anio.slice(2)}`;
-}
-
-function completarMeses(evolucion: { mes: string; valor: number }[]): PuntoEvolucion[] {
-  if (evolucion.length === 0) return [];
-  const ordenado = [...evolucion].sort((a, b) => a.mes.localeCompare(b.mes));
-  const mapa = new Map(ordenado.map((e) => [e.mes, e.valor]));
-  const [anioMin = 0, mesMin = 1] = (ordenado[0]?.mes ?? "").split("-").map(Number);
-  const [anioMax = 0, mesMax = 1] = (ordenado[ordenado.length - 1]?.mes ?? "").split("-").map(Number);
-  const resultado: PuntoEvolucion[] = [];
-  let anio = anioMin;
-  let mes = mesMin;
-  while (anio < anioMax || (anio === anioMax && mes <= mesMax)) {
-    const clave = `${anio}-${String(mes).padStart(2, "0")}`;
-    resultado.push({ mes: clave, etiqueta: etiquetaMes(clave), valor: mapa.get(clave) ?? 0 });
-    mes += 1;
-    if (mes > 12) {
-      mes = 1;
-      anio += 1;
-    }
-  }
-  return resultado;
-}
 
 function DashboardPage() {
   const filtros = Route.useSearch();
@@ -300,7 +272,7 @@ function DashboardPage() {
 
           <PanelGrafico
             titulo="Trasplantes por tipo"
-            descripcion="Cantidad de trasplantes según tipo."
+            descripcion="Cantidad de trasplantes según tipo en el período seleccionado."
             verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
           >
             {cargando ? (
@@ -309,7 +281,9 @@ function DashboardPage() {
               <GraficoBarras
                 data={porTipo}
                 activoId={filtros.tipo}
-                onBarClick={(item) => alternarFiltro("tipo", item.id)}
+                onBarClick={(item) => {
+                  if (item.id !== "__sin_dato__") alternarFiltro("tipo", item.id);
+                }}
                 ariaLabel="Trasplantes por tipo"
               />
             ) : (
@@ -356,7 +330,7 @@ function DashboardPage() {
 
           <PanelGrafico
             titulo="Trasplantes por centro"
-            descripcion="Cantidad de trasplantes por centro asistencial."
+            descripcion="Cantidad de trasplantes por centro en el período seleccionado."
             verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
           >
             {cargando ? (
@@ -365,7 +339,9 @@ function DashboardPage() {
               <GraficoBarras
                 data={porCentro}
                 activoId={filtros.centro}
-                onBarClick={(item) => alternarFiltro("centro", item.id)}
+                onBarClick={(item) => {
+                  if (item.id !== "__sin_dato__") alternarFiltro("centro", item.id);
+                }}
                 ariaLabel="Trasplantes por centro"
               />
             ) : (
@@ -397,7 +373,11 @@ function DashboardPage() {
 
           <PanelGrafico
             titulo="Evolución temporal de trasplantes"
-            descripcion="Cantidad de trasplantes registrados por mes."
+            descripcion={`Cantidad de trasplantes por mes en el período seleccionado.${
+              (datos?.kpis.trasplantes_sin_fecha ?? 0) > 0
+                ? ` Hay ${datos?.kpis.trasplantes_sin_fecha} procesos sin fecha que no pueden ubicarse en el gráfico.`
+                : ""
+            }`}
             verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}
             className="lg:col-span-2"
           >

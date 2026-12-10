@@ -23,3 +23,7 @@
 - [x] Elaborar informe Markdown de módulos, actualizaciones y aplicación final, sin incidencias
 - [x] Elaborar manual de usuario Markdown de la aplicación actual
 
+## Actualización solicitada 2026-12-10
+
+- [ ] Revisar tipo, centro y evolución del dashboard manteniendo el año elegido e informando procesos sin fecha o sin clasificar
+
