@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep dashboard period-contract tests aligned with the latest dashboard SQL migration; type, center, and evolution must share its date-filtered process set.

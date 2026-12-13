@@ -59,7 +59,7 @@ export function GraficoEvolucion({ data, onPointClick, ariaLabel }: GraficoEvolu
           fill="url(#rellenoEvolucion)"
           strokeWidth={2}
           activeDot={<PuntoActivo />}
-          dot={false}
+          dot={<PuntoActivo />}
         />
       </AreaChart>
     </ChartContainer>

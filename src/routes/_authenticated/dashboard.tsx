@@ -375,7 +375,7 @@ function DashboardPage() {
             titulo="Evolución temporal de trasplantes"
             descripcion={`Cantidad de trasplantes por mes en el período seleccionado.${
               (datos?.kpis.trasplantes_sin_fecha ?? 0) > 0
-                ? ` Hay ${datos?.kpis.trasplantes_sin_fecha} procesos sin fecha que no pueden ubicarse en el gráfico.`
+                 ? ` Hay ${datos?.kpis.trasplantes_sin_fecha} procesos sin fecha, fuera del período seleccionado: no se incluyen en el total, en tipo, en centro ni en esta evolución.`
                 : ""
             }`}
             verPacientesTo={{ to: "/pacientes", search: verPacientesSearch() }}

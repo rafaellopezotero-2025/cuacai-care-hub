@@ -25,5 +25,5 @@
 
 ## Actualización solicitada 2026-12-10
 
-- [ ] Revisar tipo, centro y evolución del dashboard manteniendo el año elegido e informando procesos sin fecha o sin clasificar
+- [x] Revisar tipo, centro y evolución del dashboard manteniendo el año elegido e informando procesos sin fecha o sin clasificar; verificado con datos reales en 2016, 2024, 2025 y 2026, navegación mensual y siete pruebas aprobadas
 
